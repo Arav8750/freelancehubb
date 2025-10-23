@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Freelancers - FreelanceHub</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">FreelanceHub</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="freelancers.html">Freelancers</a>
+        <a href="post-job.html" class="btn">Post a Job</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2>Freelancers</h2>
+    <div class="actions">
+      <button id="newFreelancerBtn" class="btn">New Freelancer</button>
+      <input id="searchFreelancer" placeholder="Search freelancers..." />
+    </div>
+    <div id="freelancersList" class="grid"></div>
+  </main>
+
+  <div id="freelancerModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="fModalTitle">New Freelancer</h3>
+      <form id="freelancerForm">
+        <input type="hidden" name="id">
+        <label>Name<input name="name" required></label>
+        <label>Skills<input name="skills"></label>
+        <label>Experience<input name="experience"></label>
+        <label>Rate<input name="rate"></label>
+        <label>Contact<input name="contact"></label>
+        <div class="modal-actions">
+          <button type="submit" class="btn">Save</button>
+          <button type="button" id="cancelFreelancer" class="btn outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script src="js/freelancers.js"></script>
+</body>
+</html>

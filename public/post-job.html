@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Post Job</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container"><div class="brand">FreelanceHub</div><nav class="nav"><a href="index.html">Home</a><a href="jobs.html">Jobs</a><a href="freelancers.html">Freelancers</a></nav></div></header>
+<main class="container">
+  <h2>Post a Job</h2>
+  <form id="quickJob">
+    <label>Title<input name="title" required></label>
+    <label>Description<textarea name="description"></textarea></label>
+    <label>Hours<input name="hours"></label>
+    <label>Budget<input name="budget"></label>
+    <label>Client<input name="client"></label>
+    <button class="btn" type="submit">Post</button>
+  </form>
+  <div id="msg"></div>
+</main>
+<script>
+document.getElementById('quickJob').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const f = e.target;
+  const data = { title: f.title.value, description: f.description.value, hours: f.hours.value, budget: f.budget.value, client: f.client.value };
+  const res = await fetch('/api/jobs', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+  const j = await res.json();
+  document.getElementById('msg').innerText = j.success ? 'Posted!' : ('Error '+(j.error||''));
+  f.reset();
+});
+</script>
+</body></html>
